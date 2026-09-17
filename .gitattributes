@@ -1,0 +1,14 @@
+# Line endings are part of the contract for anything a Linux container executes.
+#
+# This machine has core.autocrlf=true, so without this rule git rewrites docker-entrypoint.sh to
+# CRLF on the next checkout, and the container then fails with "exec format error" or
+# "#!/bin/sh: not found" - errors that point at the shebang and say nothing about line endings.
+# The image would break on a fresh clone while working perfectly in the directory it was
+# written in, which is the worst kind of bug to inherit.
+
+* text=auto
+
+*.sh  text eol=lf
+
+*.cmd text eol=crlf
+*.bat text eol=crlf

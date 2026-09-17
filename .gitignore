@@ -1,0 +1,16 @@
+# Generated at container start by docker-entrypoint.sh - never committed, so the repository
+# cannot carry an environment-specific API URL (IRD-002 section 2).
+src/config.js
+config.js
+
+# Secrets
+.env
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

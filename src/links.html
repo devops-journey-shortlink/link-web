@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My links - Short Link</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <h1>My links</h1>
+    <p>
+        Built from the manage tokens this browser holds. There is no endpoint that lists links
+        across owners - without accounts there is nothing to scope such a list by.
+    </p>
+    <nav>
+        <a href="index.html">Create</a>
+        <a href="links.html" aria-current="page">My links</a>
+    </nav>
+</header>
+
+<main>
+    <div id="error" class="error" hidden></div>
+
+    <p id="links-empty" class="empty" hidden>
+        This browser holds no manage tokens. Create a link, or open this page in the browser
+        where the links were created - the tokens never leave it.
+    </p>
+
+    <table id="links-table" hidden>
+        <thead>
+        <tr>
+            <th>Code</th>
+            <th>Label</th>
+            <th>Destination</th>
+            <th>Created</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <!-- Rows are filled from a live GET per entry. Destination, label and click counts are
+             never cached locally, so nothing here can be a stale copy (IRD-002 section 5). -->
+        <tbody id="links-body"></tbody>
+    </table>
+</main>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>App.initLinks();</script>
+</body>
+</html>

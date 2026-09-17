@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Statistics - Short Link</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <h1>Statistics</h1>
+    <p>Clicks per day, grouped in the timezone the API reports rather than in UTC.</p>
+    <nav>
+        <a href="index.html">Create</a>
+        <a href="links.html">My links</a>
+    </nav>
+</header>
+
+<main>
+    <div id="error" class="error" hidden></div>
+
+    <form id="stats-form">
+        <label for="from">From <span class="hint">optional - leave both empty for the last 30 days</span></label>
+        <input id="from" name="from" type="date">
+
+        <label for="to">To</label>
+        <input id="to" name="to" type="date">
+
+        <button type="submit">Load statistics</button>
+    </form>
+
+    <section id="stats-result" class="panel" hidden>
+        <h2>
+            Code <span id="stats-code" class="mono"></span> &middot;
+            label <span id="stats-label" class="mono"></span>
+        </h2>
+        <p>
+            <strong id="stats-total"></strong> clicks in this range,
+            counted by local day in <span id="stats-timezone" class="mono"></span>.
+        </p>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Date</th>
+                <th class="numeric">Clicks</th>
+                <th></th>
+            </tr>
+            </thead>
+            <!-- Every day in the range appears, including the empty ones: a chart built from
+                 sparse rows draws a straight line across a gap and reads as steady traffic
+                 where there was none. -->
+            <tbody id="stats-body"></tbody>
+        </table>
+    </section>
+</main>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>App.initStats();</script>
+</body>
+</html>

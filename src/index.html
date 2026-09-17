@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create a short link - Short Link</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <h1>Short Link</h1>
+    <p>One labelled short code per channel, all pointing at the same destination.</p>
+    <nav>
+        <a href="index.html" aria-current="page">Create</a>
+        <a href="links.html">My links</a>
+    </nav>
+</header>
+
+<main>
+    <!-- Never display:none on failure. IRD-002 section 7: the failure mode this service must
+         not have is a white screen that tells the user nothing. -->
+    <div id="error" class="error" hidden></div>
+
+    <form id="create-form" novalidate>
+        <label for="original-url">Destination URL
+            <span class="hint">where visitors should end up - http or https, up to 2048 characters</span>
+        </label>
+        <input id="original-url" name="originalUrl" type="text" autocomplete="off"
+               placeholder="https://shop.example.com/product/123">
+
+        <label for="label">Channel label <span class="hint">optional, up to 50 characters</span></label>
+        <input id="label" name="label" type="text" autocomplete="off" placeholder="facebook">
+
+        <button id="create-submit" type="submit">Create short link</button>
+    </form>
+
+    <section id="create-result" class="panel ok" hidden>
+        <h2>Your short link</h2>
+        <p>
+            <a id="short-url" class="mono" href="#" rel="noreferrer noopener"></a>
+            <button id="copy-url" class="secondary" type="button">Copy link</button>
+        </p>
+        <p class="hint">Code <span id="created-code" class="mono"></span> &middot;
+            label <span id="created-label" class="mono"></span></p>
+
+        <!-- Shown once, with the warning IRD-002 section 5 requires. Only the hash is stored
+             server-side, so there is nothing to recover this from. -->
+        <div class="warning">
+            <strong>Manage token - shown once, and only once.</strong>
+            <p class="token mono" id="manage-token"></p>
+            <p>
+                This token is the only proof that this link is yours; there are no accounts.
+                It has been saved in this browser as a convenience, which is not a backup:
+                it will not survive a cleared browser, another device or a private window.
+                Copy it somewhere safe now - it cannot be recovered.
+            </p>
+            <button id="copy-token" class="secondary" type="button">Copy token</button>
+            <a id="open-stats" href="#">View statistics</a>
+        </div>
+
+        <p id="keyring-warning" class="error" hidden>
+            This browser refused to store the token, so it will not appear on the My links page.
+            Copy it now or management of this link is lost.
+        </p>
+    </section>
+</main>
+
+<!-- config.js FIRST: it is generated at container start and app.js reads window.APP_CONFIG. -->
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>App.initCreate();</script>
+</body>
+</html>

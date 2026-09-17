@@ -1,0 +1,9 @@
+# Keep the build context small and free of anything that must not enter a layer
+# (IRD-003 section 4). config.js is generated at container start, never built in.
+.git/
+.gitignore
+.env
+*.md
+.idea/
+.vscode/
+src/config.js
